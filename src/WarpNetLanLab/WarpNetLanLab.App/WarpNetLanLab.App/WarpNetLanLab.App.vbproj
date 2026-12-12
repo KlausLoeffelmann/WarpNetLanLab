@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.22000.0</TargetFramework>
+    <StartupObject>Sub Main</StartupObject>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>WarpNetLanLab.App</RootNamespace>
+    <OptionStrict>On</OptionStrict>
+    <GenerateDocumentationFile>False</GenerateDocumentationFile>
+
+    <WarpToolkitVersion>0.9.634-preview.g1856ca34a1</WarpToolkitVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WarpToolkit.WinForms.AppServices" Version="$(WarpToolkitVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WarpNetLanLab.App.ViewModels\WarpNetLanLab.App.ViewModels.vbproj" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <Import Include="Microsoft.Extensions.DependencyInjection" />
+    <Import Include="Microsoft.Extensions.WinForms" />
+    <Import Include="WarpNetLanLab.App.ViewModels" />
+    <Import Include="System.ComponentModel" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Threading" />
+    <Import Include="WarpToolkit.WinForms.AppServices" />
+    <Import Include="WarpToolkit.WinForms.AppServices.ServiceExtensions" />
+    <Import Include="WarpToolkit.Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+</Project>

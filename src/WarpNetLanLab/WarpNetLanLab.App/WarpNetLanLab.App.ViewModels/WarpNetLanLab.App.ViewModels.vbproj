@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>WarpNetLanLab.App.ViewModels</RootNamespace>
+    <OptionStrict>On</OptionStrict>
+    <GenerateDocumentationFile>False</GenerateDocumentationFile>
+
+    <WarpToolkitVersion>0.9.634-preview.g1856ca34a1</WarpToolkitVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="WarpToolkit.Desktop.AppServices" Version="$(WarpToolkitVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Import Include="CommunityToolkit.Mvvm.ComponentModel" />
+    <Import Include="CommunityToolkit.Mvvm.Input" />
+    <Import Include="Microsoft.Extensions.DependencyInjection" />
+    <Import Include="System.Collections.ObjectModel" />
+    <Import Include="System.Threading" />
+    <Import Include="System.Threading.Tasks" />
+    <Import Include="WarpToolkit.Desktop.AppServices" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GenericObjectDataSource DisplayName="OptionsViewModel" Version="1.0" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+  <TypeInfo>WarpNetLanLab.App.ViewModels.OptionsViewModel, WarpNetLanLab.App.ViewModels, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
+</GenericObjectDataSource>
