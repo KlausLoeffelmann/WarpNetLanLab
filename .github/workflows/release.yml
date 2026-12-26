@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build, test and package tagged version
+        shell: pwsh
+        run: |
+          $version = $env:RELEASE_TAG.Substring(1)
+          if ($version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$') {
+            throw "Invalid release tag: $env:RELEASE_TAG"
+          }
+          $env:Version = $version
+          # WarpToolkitVersion floats (*-*); resolve it once so test and publish use the same WARP build.
+          .\build.cmd -ci -packages -c r -restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $assets = Get-Content -Raw src\Stellwerk\Stellwerk.Hub\obj\packages\project.assets.json | ConvertFrom-Json
+          $warpLibrary = @($assets.libraries.PSObject.Properties.Name | Where-Object { $_ -like 'WarpToolkit.WinForms/*' })
+          if ($warpLibrary.Count -ne 1) { throw "Could not resolve the WarpToolkit.WinForms version: $($warpLibrary -join ', ')" }
+          $env:WarpToolkitVersion = $warpLibrary[0].Split('/')[1]
+          Write-Host "Pinned WarpToolkitVersion=$env:WarpToolkitVersion"
+          .\build.cmd -ci -packages -c r -test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\build.cmd -ci -packages -c r -publish -platform x64 -output artifacts\publish
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force artifacts\packages | Out-Null
+          Compress-Archive -Path artifacts\publish\Release\win-x64\* -DestinationPath "artifacts\packages\Stellwerk-$version-win-x64.zip" -Force
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # TODO: Create and sign an MSI before publishing when installer support is introduced.
+          $packages = @(Get-ChildItem -LiteralPath artifacts\packages -Filter *.zip |
+            ForEach-Object { $_.FullName })
+          if ($packages.Count -eq 0) { throw 'No release ZIP was produced.' }
+          $releaseArguments = @('release', 'create', $env:RELEASE_TAG) + $packages + @('--generate-notes')
+          if ($env:RELEASE_TAG.Contains('-')) { $releaseArguments += '--prerelease' }
+          & gh @releaseArguments
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-build-logs
+          path: artifacts\logs
+          if-no-files-found: warn

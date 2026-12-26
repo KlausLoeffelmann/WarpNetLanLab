@@ -1,0 +1,16 @@
+<!-- Paste into every app or test project that directly consumes WARP. One WarpSourceProject
+     per consumed WARP package; the package-mode ItemGroup must list the same ids.
+     Third-party PackageReferences remain available in either mode. -->
+<ItemGroup>
+  <WarpSourceProject Include="$(WarpSourceRoot)src\WarpToolkit.WinForms\WarpToolkit.WinForms.csproj" />
+  <WarpSourceProject Include="$(WarpSourceRoot)src\WarpToolkit.WinForms.AppServices\WarpToolkit.WinForms.AppServices.csproj" />
+</ItemGroup>
+
+<ItemGroup Condition="'$(UsePackageDependency)' == 'false'">
+  <ProjectReference Include="@(WarpSourceProject)" />
+</ItemGroup>
+
+<ItemGroup Condition="'$(UsePackageDependency)' == 'true'">
+  <PackageReference Include="WarpToolkit.WinForms" Version="$(WarpToolkitVersion)" />
+  <PackageReference Include="WarpToolkit.WinForms.AppServices" Version="$(WarpToolkitVersion)" />
+</ItemGroup>

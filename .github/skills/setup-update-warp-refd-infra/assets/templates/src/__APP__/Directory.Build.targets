@@ -1,0 +1,21 @@
+<Project>
+  <Target Name="ValidateWarpReferenceMode" BeforeTargets="CollectPackageReferences;PrepareForBuild">
+    <Error Condition="'$(UsePackageDependency)' != 'true' and '$(UsePackageDependency)' != 'false'"
+           Text="UsePackageDependency must be true or false." />
+    <Error Condition="'$(_IsWarpDevelopmentSolution)' == 'true' and '$(UsePackageDependency)' != 'false'"
+           Text="$(SolutionName).slnx requires WARP project references. Remove the UsePackageDependency=true override or build __APP__.slnx for package mode." />
+    <ItemGroup Condition="'$(UsePackageDependency)' == 'false'">
+      <_WarpPackageReference Include="@(PackageReference)" Condition="$([System.String]::Copy('%(PackageReference.Identity)').StartsWith('WarpToolkit.', System.StringComparison.OrdinalIgnoreCase))" />
+    </ItemGroup>
+    <Error Condition="'@(_WarpPackageReference)' != ''"
+           Text="Source mode cannot reference WARP NuGet packages: @(_WarpPackageReference). Use WarpSourceProject and ProjectReference instead." />
+    <Error Condition="'$(UsePackageDependency)' == 'false' and '@(WarpSourceProject)' != '' and !Exists('%(WarpSourceProject.Identity)')"
+           Text="Source mode requires %(WarpSourceProject.Identity). Run Initialize-WarpSource.cmd, set WarpRoot, or build __APP__.slnx for package mode." />
+  </Target>
+
+  <Target Name="WarnWarpSourceNotInitialized"
+          BeforeTargets="PrepareForBuild"
+          Condition="'$(WarpRootFromDefaults)' == 'true' and '$(MSBuildProjectName)' == '__APP__' and !Exists('$(WarpRefsRoot)src\WarpToolkit.WinForms\WarpToolkit.WinForms.csproj')">
+    <Warning Text="The repository-dedicated WARP clone $(WarpRefsRoot) is missing, so this build uses $(WarpReferenceMode) mode. Run src\__APP__\Initialize-WarpSource.cmd once to create it." />
+  </Target>
+</Project>
