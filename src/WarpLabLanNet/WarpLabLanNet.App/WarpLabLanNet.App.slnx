@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Mvvm/">
+    <Project Path="WarpLabLanNet.App.ViewModels/WarpLabLanNet.App.ViewModels.vbproj" />
+  </Folder>
+  <Folder Name="/WinForms/">
+    <Project Path="WarpLabLanNet.App/WarpLabLanNet.App.vbproj" />
+  </Folder>
+</Solution>

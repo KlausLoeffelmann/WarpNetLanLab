@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.22000.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <WarpToolkitVersion>0.9.634-preview.g1856ca34a1</WarpToolkitVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WarpToolkit.WinForms.AppServices" Version="$(WarpToolkitVersion)" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <ProjectReference Include="..\NetLanLab.App.ViewModels\NetLanLab.App.ViewModels.csproj" />
+  </ItemGroup>
+
+</Project>

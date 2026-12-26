@@ -260,7 +260,7 @@ Namespace Views
             '
             ' _optionsViewModelBindingSource
             '
-            Me._optionsViewModelBindingSource.DataSource = GetType(Global.WarpNetLanLab.App.ViewModels.OptionsViewModel)
+            Me._optionsViewModelBindingSource.DataSource = GetType(Global.WarpLabLanNet.App.ViewModels.OptionsViewModel)
             '
             ' OptionsView
             '

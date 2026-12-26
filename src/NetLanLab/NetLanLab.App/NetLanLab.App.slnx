@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Mvvm/">
+    <Project Path="NetLanLab.App.ViewModels/NetLanLab.App.ViewModels.csproj" />
+  </Folder>
+  <Folder Name="/WinForms/">
+    <Project Path="NetLanLab.App/NetLanLab.App.csproj" />
+  </Folder>
+</Solution>

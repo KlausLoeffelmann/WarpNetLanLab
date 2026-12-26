@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="NetLanLab.App/NetLanLab.App.ViewModels/NetLanLab.App.ViewModels.csproj" />
+  <Project Path="NetLanLab.App/NetLanLab.App/NetLanLab.App.csproj" />
+</Solution>

@@ -5,8 +5,6 @@ Namespace Views
         Implements IServiceProvider
 
         Private components As IContainer
-
-        ' TODO: Need to move to the main form file.
         Private ReadOnly _serviceProvider As IServiceProvider
         ' #if (UseUserSettings)
         Private ReadOnly _userSettingsService As WarpToolkit.ComponentModel.IUserSettingsService
@@ -49,6 +47,7 @@ Namespace Views
             Return service
         End Function
 
+#Disable Warning WFOWARP9901
         Private NotInheritable Class DeferredServiceProvider
             Implements IServiceProvider
 
@@ -68,6 +67,7 @@ Namespace Views
                 Return service
             End Function
         End Class
+#Enable Warning WFOWARP9901
 
         ''' <summary>
         '''  Releases resources used by the view.
@@ -180,7 +180,7 @@ Namespace Views
             '
             ' _mainViewModelBindingSource
             '
-            Me._mainViewModelBindingSource.DataSource = GetType(Global.WarpNetLanLab.App.ViewModels.MainViewModel)
+            Me._mainViewModelBindingSource.DataSource = GetType(Global.WarpLabLanNet.App.ViewModels.MainViewModel)
             '
             ' MainView
             '

@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <RootNamespace>WarpNetLanLab.App.ViewModels</RootNamespace>
+    <RootNamespace>WarpLabLanNet.App.ViewModels</RootNamespace>
     <OptionStrict>On</OptionStrict>
     <GenerateDocumentationFile>False</GenerateDocumentationFile>
 

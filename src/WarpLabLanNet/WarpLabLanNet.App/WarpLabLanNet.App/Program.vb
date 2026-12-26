@@ -1,4 +1,4 @@
-Imports WarpNetLanLab.App.Views
+Imports WarpLabLanNet.App.Views
 
 Friend Module Program
 
@@ -25,7 +25,7 @@ Friend Module Program
 
         Dim keyDefinitionsBasePath As String = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "WarpNetLanLab.App")
+            "WarpLabLanNet.App")
 
         builder.Services.AddApiProviderKeyManager(keyDefinitionsBasePath)
         builder.Services.AddWarpChatClientFactory()
